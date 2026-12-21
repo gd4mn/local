@@ -9,3 +9,20 @@ iterm2/
 sourcery/
 
 __pycache__
+
+# secrets: app-managed credential files (keep out of this public repo)
+github-copilot/oauth.json
+opencode/
+marimo/marimo.toml
+
+# histories and editor state
+etc/ipython/profile_default/history.sqlite
+etc/ipython/profile_default/db/
+state/nvim/
+
+# binaries and installer state
+bin/uv
+bin/uvx
+bin/python3.12
+bin/unsloth
+bin/.1667-install.*
