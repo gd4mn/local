@@ -3,11 +3,20 @@ SCRIPT_DIR=$(dirname "$0")
 INSTALL_DIR=$(realpath "$SCRIPT_DIR")
 DOT_CONFIG="etc"
 
+remind_ohmyzsh() {
+    if [ ! -d "$HOME/.oh-my-zsh" ]; then
+        echo
+        echo "Reminder: Oh My Zsh is not installed (it doesn't come from Homebrew). Reinstall it with:"
+        echo '  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --keep-zshrc'
+    fi
+}
+
 echo "Installing & linking .local to $INSTALL_DIR"
 if [ ! -d "$HOME/.local" ]; then
     ln -s "$INSTALL_DIR" "$HOME/.local"
 else
     echo "Directory $HOME/.local already exists!"
+    remind_ohmyzsh
     exit
 fi
 
@@ -16,3 +25,5 @@ if [ ! -d "$HOME/.config" ]; then
 else
     echo "Directory $HOME/.config already exists!"
 fi
+
+remind_ohmyzsh
